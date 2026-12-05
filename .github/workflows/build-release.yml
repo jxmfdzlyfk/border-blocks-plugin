@@ -32,7 +32,9 @@ jobs:
           bash build.sh > build.log 2>&1
           RC=$?
           echo "----- build.sh exit=$RC -----"
-          tail -60 build.log
+          grep -nE "error:|cannot|not found|No such|Exception" build.log | head -40
+          echo "----- tail 40 -----"
+          tail -40 build.log
           exit $RC
 
       - name: Upload build log on failure
