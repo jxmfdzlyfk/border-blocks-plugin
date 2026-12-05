@@ -15,3 +15,19 @@ border:
 particles:
   # 是否用原版粒子高亮边界（BORDER=PORTAL 边界粒子，DENY=REVERSE_PORTAL，ALLOW=ENCHANT）
   highlight: true
+
+# 三类「功能方块」：用原版方块作载体，OP 能在创造物品栏直接搜到并右键放置。
+# 放下后立即生效（无需命令），以该方块为底向上延伸 height 格作为作用区。
+function-blocks:
+  # 边界方块：作用区内非 OP 无法通过（OP 可过），方块本身不可破坏。
+  # 创造栏搜索「屏障」/ barrier
+  border-material: BARRIER
+  # 拒绝方块：作用区内除 OP 外谁都无法放置方块。
+  # 创造栏搜索「结构空位」/ structure void
+  deny-material: STRUCTURE_VOID
+  # 允许方块：作用区内所有人（含冒险模式）都能放置与破坏普通方块，
+  # 但命令方块/结构方块等非法方块与名单内方块仍被拒。
+  # 创造栏搜索「光源方块」/ light
+  allow-material: LIGHT
+  # 作用区从功能方块上方开始的高度（格）
+  height: 16

@@ -8,6 +8,7 @@
 ./border-blocks/src/main/java/com/dsh/borderblocks/listeners/BorderPlaceListener.java
 ./border-blocks/src/main/java/com/dsh/borderblocks/listeners/BorderSelectListener.java
 ./border-blocks/src/main/java/com/dsh/borderblocks/listeners/BorderInteractListener.java
+./border-blocks/src/main/java/com/dsh/borderblocks/listeners/FunctionBlockListener.java
 ./border-blocks/src/main/java/com/dsh/borderblocks/particles/BorderHighlight.java
-./border-blocks/src/main/java/com/dsh/borderblocks/blocks/BorderBlockItem.java
+./border-blocks/src/main/java/com/dsh/borderblocks/blocks/FunctionBlockStore.java
 ./border-blocks/src/main/java/com/dsh/borderblocks/BorderBlocksPlugin.java

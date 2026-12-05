@@ -3,7 +3,6 @@ package com.dsh.borderblocks.listeners;
 import com.dsh.borderblocks.BorderBlocksPlugin;
 import com.dsh.borderblocks.api.Border;
 import com.dsh.borderblocks.api.BorderManager;
-import com.dsh.borderblocks.blocks.BorderBlockItem;
 import org.bukkit.Location;
 import org.bukkit.Material;
 import org.bukkit.block.Block;
@@ -12,10 +11,7 @@ import org.bukkit.event.EventHandler;
 import org.bukkit.event.Listener;
 import org.bukkit.event.block.BlockBreakEvent;
 import org.bukkit.event.block.BlockPlaceEvent;
-import org.bukkit.event.player.PlayerInteractEvent;
 import org.bukkit.event.player.PlayerMoveEvent;
-import org.bukkit.inventory.EquipmentSlot;
-import org.bukkit.inventory.ItemStack;
 
 import java.util.Set;
 
@@ -42,34 +38,6 @@ public final class BorderInteractListener implements Listener {
 
     public BorderInteractListener(BorderBlocksPlugin plugin) {
         this.plugin = plugin;
-    }
-
-    /** 右键用"边界方块物品"放置真实方块。 */
-    @EventHandler
-    public void onInteract(PlayerInteractEvent event) {
-        if (event.getHand() != EquipmentSlot.HAND) return;
-        Player player = event.getPlayer();
-        ItemStack held = event.getItem();
-        if (held == null) return;
-        if (!BorderBlockItem.hasMark(held, BorderBlockItem.IS_BORDER_ITEM_KEY)) return;
-
-        String borderName = BorderBlockItem.getMark(held, BorderBlockItem.BORDER_KEY);
-        BorderManager manager = plugin.getBorderManager();
-        Border border = manager.getBorders().stream()
-                .filter(b -> b.name().equalsIgnoreCase(borderName))
-                .findFirst().orElse(null);
-        if (border == null) {
-            player.sendMessage("该边界物品 " + borderName + " 已不存在。");
-            return;
-        }
-        // 把物品对应的真实方块放到指向的方块位置
-        Block target = event.getClickedBlock();
-        if (target != null) {
-            Material display = border.getBorderMaterial();
-            target.setType(display);
-            player.sendMessage("已放置边界方块（" + display.name() + "）。");
-            // 不消耗物品（可反复放置），符合"边界方块只放一个"的语义
-        }
     }
 
     /** 放置方块：按三类规则 + 非法方块名单。 */
