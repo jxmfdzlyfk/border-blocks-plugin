@@ -19,6 +19,13 @@ jobs:
       - name: Fetch PaperMC API + transitive jars
         run: bash fetch-deps.sh
 
+      - name: Check required jars present
+        run: |
+          for j in paper-api adventure-api option guava gson snakeyaml joml fastutil log4j-api slf4j-api brigadier bungeecord-chat examination-api examination-string adventure-key; do
+            if [ ! -f ".lib/$j.jar" ]; then echo "MISSING .lib/$j.jar"; fi
+          done
+          echo "jars present: $(ls .lib/*.jar 2>/dev/null | wc -l)"
+
       - name: Build plugin jar
         run: bash build.sh
 

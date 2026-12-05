@@ -24,6 +24,7 @@ fetch "$PAPER/io/papermc/paper/paper-api/1.21.11-R0.1-SNAPSHOT/paper-api-1.21.11
 
 # 传递依赖
 fetch "$BASE/net/kyori/adventure-api/4.25.0/adventure-api-4.25.0.jar" adventure-api.jar
+fetch "$BASE/net/kyori/adventure-key/4.25.0/adventure-key-4.25.0.jar" adventure-key.jar
 fetch "$BASE/net/kyori/option/1.0.0/option-1.0.0.jar" option.jar
 fetch "$BASE/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre.jar" guava.jar
 fetch "$BASE/com/google/code/gson/gson/2.11.0/gson-2.11.0.jar" gson.jar
@@ -50,3 +51,6 @@ fetch "$BASE/net/kyori/examination-api/1.3.0/examination-api-1.3.0.jar" examinat
 fetch "$BASE/net/kyori/examination-string/1.3.0/examination-string-1.3.0.jar" examination-string.jar
 
 echo "All dependencies ready."
+echo "--- .lib contents ---"
+ls -la "$LIB"
+echo "total jars: $(ls "$LIB"/*.jar 2>/dev/null | wc -l)"
