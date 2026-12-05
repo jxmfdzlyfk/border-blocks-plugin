@@ -6,6 +6,7 @@ import com.dsh.borderblocks.api.BorderManagerImpl;
 import com.dsh.borderblocks.api.BorderStorage;
 import com.dsh.borderblocks.api.JsonBorderStorage;
 import com.dsh.borderblocks.commands.BorderCommand;
+import com.dsh.borderblocks.listeners.BorderInteractListener;
 import com.dsh.borderblocks.listeners.BorderPlaceListener;
 import com.dsh.borderblocks.listeners.BorderSelectListener;
 import com.dsh.borderblocks.particles.BorderHighlight;
@@ -36,6 +37,7 @@ public final class BorderBlocksPlugin extends JavaPlugin {
         }
         Bukkit.getPluginManager().registerEvents(new BorderPlaceListener(this), this);
         Bukkit.getPluginManager().registerEvents(new BorderSelectListener(this), this);
+        Bukkit.getPluginManager().registerEvents(new BorderInteractListener(this), this);
 
         borderManager.loadBorders();
 

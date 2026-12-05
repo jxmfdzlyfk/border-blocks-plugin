@@ -227,6 +227,54 @@ public class BorderManagerImpl implements BorderManager {
     }
 
     @Override
+    public boolean canPassBorderBlock(Player player, Location loc) {
+        // OP 可自由通过
+        if (isPrivileged(player)) return true;
+        // 非 OP：站在边界方块材质上方 → 阻挡
+        if (isBorderBlockAt(loc)) return false;
+        return true;
+    }
+
+    @Override
+    public boolean isPrivileged(Player player) {
+        return player.isOp() || player.hasPermission("borderblocks.bypass");
+    }
+
+    @Override
+    public boolean inDenyRegion(Location loc) {
+        for (Border border : borders.values()) {
+            if (border.getType() != Border.BorderBlockType.DENY) continue;
+            if (!border.contains(loc)) continue;
+            if (placed.getOrDefault(border.name(), false)) return true;
+        }
+        return false;
+    }
+
+    @Override
+    public boolean isInAnyRegion(Location loc) {
+        for (Border border : borders.values()) {
+            if (!border.contains(loc)) continue;
+            if (placed.getOrDefault(border.name(), false)) return true;
+        }
+        return false;
+    }
+
+    /** 某位置是否正好是某个已摆放的边界方块（BORDER 类型外壳且材质匹配）。 */
+    private boolean isBorderBlockAt(Location loc) {
+        for (Border border : borders.values()) {
+            if (border.getType() != Border.BorderBlockType.BORDER) continue;
+            if (!border.contains(loc)) continue;
+            if (!placed.getOrDefault(border.name(), false)) continue;
+            World w = border.getWorld();
+            Block target = w.getBlockAt(loc.getBlockX(), loc.getBlockY(), loc.getBlockZ());
+            if (border.outlineBlocks().contains(target) && target.getType() == border.getBorderMaterial()) {
+                return true;
+            }
+        }
+        return false;
+    }
+
+    @Override
     public String getSelectedBorder(Player player) {
         return selected.get(player.getUniqueId());
     }

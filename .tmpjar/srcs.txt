@@ -1,0 +1,13 @@
+./border-blocks-api/src/main/java/com/dsh/borderblocks/api/BorderManagerImpl.java
+./border-blocks-api/src/main/java/com/dsh/borderblocks/api/BorderBlocksAPI.java
+./border-blocks-api/src/main/java/com/dsh/borderblocks/api/Border.java
+./border-blocks-api/src/main/java/com/dsh/borderblocks/api/BorderStorage.java
+./border-blocks-api/src/main/java/com/dsh/borderblocks/api/BorderManager.java
+./border-blocks-api/src/main/java/com/dsh/borderblocks/api/JsonBorderStorage.java
+./border-blocks/src/main/java/com/dsh/borderblocks/commands/BorderCommand.java
+./border-blocks/src/main/java/com/dsh/borderblocks/listeners/BorderPlaceListener.java
+./border-blocks/src/main/java/com/dsh/borderblocks/listeners/BorderSelectListener.java
+./border-blocks/src/main/java/com/dsh/borderblocks/listeners/BorderInteractListener.java
+./border-blocks/src/main/java/com/dsh/borderblocks/particles/BorderHighlight.java
+./border-blocks/src/main/java/com/dsh/borderblocks/blocks/BorderBlockItem.java
+./border-blocks/src/main/java/com/dsh/borderblocks/BorderBlocksPlugin.java

@@ -236,6 +236,31 @@ public final class BorderCommand implements CommandExecutor, TabCompleter {
                 manager.saveBorders();
                 player.sendMessage("已移除 " + removed + " 个方块，剩余 " + list.size());
             }
+            case "item" -> {
+                // /border item [数量] —— 给自己发放当前选中边界的"边界方块物品"
+                if (!player.isOp()) {
+                    player.sendMessage("只有 OP 可以获取边界方块物品。");
+                    return true;
+                }
+                String sel = plugin.getBorderManager().getSelectedBorder(player);
+                if (sel == null) {
+                    player.sendMessage("先用 /border select <名称> 选中一个边界，再 /border item。");
+                    return true;
+                }
+                Border border = findBorder(plugin.getBorderManager(), sel);
+                if (border == null) {
+                    player.sendMessage("未找到边界 " + sel);
+                    return true;
+                }
+                int amount = 1;
+                if (args.length >= 2) {
+                    try { amount = Integer.parseInt(args[1]); } catch (NumberFormatException ignored) {}
+                }
+                com.dsh.borderblocks.blocks.BorderBlockItem.give(player, border.name(),
+                        border.getBorderMaterial(), amount);
+                player.sendMessage("已发放 " + amount + " 个「边界方块(" + border.name() + ")」，" +
+                        "右键放置到地面即可。创造物品栏也可搜索到它。");
+            }
             case "help", "?" -> help(player);
             default -> {
                 player.sendMessage("未知子命令，输入 /border help 查看帮助。");
@@ -260,6 +285,7 @@ public final class BorderCommand implements CommandExecutor, TabCompleter {
         player.sendMessage("/border type <名称> <border|deny|allow> [material] [list...] - 改类型");
         player.sendMessage("/border listadd <名称> <方块...> - 往名单加方块");
         player.sendMessage("/border listrm <名称> <方块...> - 从名单移除方块");
+        player.sendMessage("/border item [数量] - OP：发放选中边界的「边界方块」物品（右键放置，创造物品栏可搜到）");
         player.sendMessage("/border list - 列出所有边界");
     }
 
@@ -267,7 +293,7 @@ public final class BorderCommand implements CommandExecutor, TabCompleter {
     public List<String> onTabComplete(CommandSender sender, Command command, String alias, String[] args) {
         if (args.length == 1) {
             return Arrays.asList("add", "remove", "place", "clear", "select", "type",
-                    "listadd", "listrm", "list", "help");
+                    "listadd", "listrm", "item", "list", "help");
         }
         if (args.length == 2) {
             return plugin.getBorderManager().getBorders().stream().map(Border::name).toList();

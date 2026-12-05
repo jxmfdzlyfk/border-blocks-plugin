@@ -53,6 +53,21 @@ public interface BorderManager {
     /** 判断某方块是否为"允许方块"（在 ALLOW 边界内，属于允许名单）。 */
     boolean isAllowBlock(Block block);
 
+    /**
+     * 判断某玩家能否通过/踩到某位置上方（非 OP 被边界方块阻挡，OP 不受限）。
+     * 用于"边界方块只放一个，上方非 OP 成员无法通过"。
+     */
+    boolean canPassBorderBlock(Player player, Location loc);
+
+    /** 玩家是否有 OP 权限（可越过边界方块阻挡）。 */
+    boolean isPrivileged(Player player);
+
+    /** 某位置是否处于某个已生效的 DENY（拒绝）边界区域内。 */
+    boolean inDenyRegion(Location loc);
+
+    /** 某位置是否处于任意已生效的边界区域内（BORDER/DENY/ALLOW 任一）。 */
+    boolean isInAnyRegion(Location loc);
+
     String getSelectedBorder(Player player);
 
     void selectBorder(Player player, String name);
