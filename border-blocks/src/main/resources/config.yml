@@ -1,0 +1,17 @@
+# Border Blocks 配置（仿基岩版：边界方块 / 拒绝方块 / 允许方块）
+# 三类方块：
+#   border —— 边界方块：矩形外壳，不可破坏（默认黑曜石）
+#   deny   —— 拒绝方块：名单内的方块在边界区域内被禁止放置/破坏
+#   allow  —— 允许方块：名单内的方块在边界区域内被允许，其余被禁止
+
+border:
+  # 是否阻止玩家在边界区域内放置方块
+  prevent-placement: true
+  # 是否阻止玩家破坏边界方块
+  prevent-break: true
+  # 边界方块使用的材质（BORDER 类型）
+  material: OBSIDIAN
+
+particles:
+  # 是否用原版粒子高亮边界（BORDER=PORTAL 边界粒子，DENY=REVERSE_PORTAL，ALLOW=ENCHANT）
+  highlight: true

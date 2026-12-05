@@ -1,0 +1,15 @@
+name: BorderBlocks
+version: 1.0.0
+main: com.dsh.borderblocks.BorderBlocksPlugin
+api-version: '1.21'
+description: Border Blocks - 放置、管理和保护矩形边界方块
+author: DSH
+commands:
+  border:
+    description: Border Blocks 主命令
+    usage: /border <subcommand>
+    aliases: [bb, borderblocks]
+permissions:
+  borderblocks.command:
+    description: 允许使用 /border 命令
+    default: op

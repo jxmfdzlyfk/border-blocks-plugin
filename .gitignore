@@ -1,0 +1,12 @@
+# 构建/产物
+out/
+dist/
+*.class
+BorderBlocks-*.jar
+
+# 本地下载的依赖（构建时由 fetch-deps.sh 重新下载）
+.lib/
+
+# IDE
+.idea/
+*.iml
