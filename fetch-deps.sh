@@ -10,12 +10,12 @@ mkdir -p "$LIB"
 
 fetch() {
     local url="$1" name="$2"
-    if [[ ! -f "$LIB/$name" ]]; then
-        echo "Downloading $name ..."
-        curl -L -o "$LIB/$name" "$url"
-    else
+    if [[ -f "$LIB/$name" && -s "$LIB/$name" ]]; then
         echo "Using existing $name"
+        return 0
     fi
+    echo "Downloading $name ..."
+    curl -L --retry 3 --retry-delay 2 -f -o "$LIB/$name" "$url"
 }
 
 # 核心：Paper API 快照
@@ -23,7 +23,6 @@ fetch "$PAPER/io/papermc/paper/paper-api/1.21.11-R0.1-SNAPSHOT/paper-api-1.21.11
 
 # 传递依赖
 fetch "$BASE/net/kyori/adventure-api/4.25.0/adventure-api-4.25.0.jar" adventure-api.jar
-fetch "$BASE/net/kyori/kyri-unicode/1.1.0/kyri-unicode-1.1.0.jar" kyri-unicode.jar
 fetch "$BASE/net/kyori/option/1.0.0/option-1.0.0.jar" option.jar
 fetch "$BASE/com/google/guava/guava/33.3.1-jre/guava-33.3.1-jre.jar" guava.jar
 fetch "$BASE/com/google/code/gson/gson/2.11.0/gson-2.11.0.jar" gson.jar
@@ -38,7 +37,6 @@ fetch "$BASE/com/google/errorprone/error_prone_annotations/2.36.0/error_prone_an
 fetch "$BASE/com/google/j2objc/j2objc-annotations/3.1/j2objc-annotations-3.1.jar" j2objc-annotations.jar
 fetch "$BASE/org/checkerframework/checker-qual/3.49.2/checker-qual-3.49.2.jar" checker-qual.jar
 fetch "$BASE/com/google/code/findbugs/jsr305/3.0.2/jsr305-3.0.2.jar" jsr305.jar
-fetch "$BASE/com/google/errorprone/javac/9/javac-9.jar" javac-9.jar
 fetch "$BASE/com/google/guava/failureaccess/1.0.2/failureaccess-1.0.2.jar" failureaccess.jar
 
 # adventure text 模块（编译可能需要）
@@ -47,7 +45,6 @@ fetch "$BASE/net/kyori/adventure-text-serializer-legacy/4.25.0/adventure-text-se
 fetch "$BASE/net/kyori/adventure-text-serializer-plain/4.25.0/adventure-text-serializer-plain-4.25.0.jar" adventure-text-serializer-plain.jar
 fetch "$BASE/net/kyori/adventure-text-serializer-json/4.25.0/adventure-text-serializer-json-4.25.0.jar" adventure-text-serializer-json.jar
 fetch "$BASE/net/kyori/adventure-text-logger-slf4j/4.25.0/adventure-text-logger-slf4j-4.25.0.jar" adventure-text-logger-slf4j.jar
-fetch "$BASE/net/kyori/adventure-nbt/1.2.1/adventure-nbt-1.2.1.jar" adventure-nbt.jar
 fetch "$BASE/net/kyori/examination-api/1.3.0/examination-api-1.3.0.jar" examination-api.jar
 fetch "$BASE/net/kyori/examination-string/1.3.0/examination-string-1.3.0.jar" examination-string.jar
 
