@@ -27,7 +27,23 @@ jobs:
           echo "jars present: $(ls .lib/*.jar 2>/dev/null | wc -l)"
 
       - name: Build plugin jar
-        run: bash build.sh
+        run: |
+          set +e
+          bash build.sh > build.log 2>&1
+          RC=$?
+          echo "----- build.sh exit=$RC -----"
+          tail -60 build.log
+          exit $RC
+
+      - name: Upload build log on failure
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: |
+            build.log
+            .lib
+          if-no-files-found: ignore
 
       - name: Verify jar
         run: |
