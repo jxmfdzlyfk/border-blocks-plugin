@@ -10,13 +10,17 @@ mkdir -p out dist .tmpjar
 
 CP=$(ls .lib/*.jar | tr '\n' ':')
 
-# 1. 编译（一次性 javac，避免 xargs 分批；prune 掉 .lib/out/dist/.tmpjar/vanilla-assets）
-SRCS=$(find . \( -path ./.lib -o -path ./out -o -path ./dist -o -path ./.tmpjar -o -path ./vanilla-assets \) -prune \
+# 1. 编译（一次性 javac；排除 .lib/out/dist/.tmpjar/vanilla-assets/.git）
+SRCS=$(find . \( -path ./.lib -o -path ./out -o -path ./dist -o -path ./.tmpjar -o -path ./vanilla-assets -o -path ./.git \) -prune \
    -o -name "*.java" -print)
 if [ -z "$SRCS" ]; then echo "no sources"; exit 1; fi
-# 用 @argfile 一次性编译
+# 用 @argfile 一次性编译；失败时把 stderr 原样打印
 printf '%s\n' "$SRCS" > .tmpjar/srcs.txt
-javac -d out -cp "$CP" -nowarn "@.tmpjar/srcs.txt"
+if ! javac -d out -cp "$CP" -nowarn "@.tmpjar/srcs.txt" 2> .tmpjar/javac.err; then
+  echo "===== javac FAILED, errors: ====="
+  cat .tmpjar/javac.err
+  exit 1
+fi
 
 # 2. 复制资源
 cp border-blocks/src/main/resources/plugin.yml out/
