@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 # 手动下载 Paper API 1.21.11 编译所需 jar（无需 Maven）。
-set -euo pipefail
+# 单条失败不中断（CI 网络抖动容错）；build.sh 用实际存在的 .lib 编译。
+set -uo pipefail
 
 BASE=https://repo.maven.apache.org/maven2
 PAPER=https://repo.papermc.io/repository/maven-public
